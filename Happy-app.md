@@ -46,13 +46,32 @@ http://www.heroku.com 접속 후 가입
    - app을 생성하면 상단의 메뉴에서 dashboard 클릭 -> personal app 목록에 app name 이 나왔으면 성공
 
 ## 3. Cloud9과 Heroku 연결하기 
-1) heroku app에서 git 이름 확인
-   - heroku의 dashboard 에서 app을 클릭하여 상세 화면으로 감
-   - 상단 Setting 클릭
-   - heroku git url 복사 (https://git.heroku.com/happyappb2b.git)
+1) heroku git과 직접 연결
+   (1) heroku app에서 git 이름 확인
+       - heroku의 dashboard 에서 app을 클릭하여 상세 화면으로 감
+       - 상단 Setting 클릭
+       - heroku git url 복사 (https://git.heroku.com/happyappb2b.git)
+   (2) cloud9에서 git 연결
+       - # git init
+       - # git remote add {별명} https://git.heroku.com/happyappb2b.git(heroku git url)
+       - # git add . 
+         # git commit -m "first"
+         # git push {별명} master  
 
-2) cloud9에서 git 연결
-   - # git init
-   - #
+2) github git과 heroku 연결하기
+   - cloud9에서 github으로 소스 push-> github에 소스 저장 -> heroku에서 github소스를 deploy
+   (1) heroku에서 app의 deploy 방식을 github로 설정
+       - heroku의 Personal apps > 본인 app > Deploy 탭 클릭
+       - Deployment method -> Github 선택
+       - App connected to Github에서 github의 정보 입력
+       - Automatic deploys에서 enable 버튼 클릭
 
-
+   (2) Cloud9에서 git 연결
+       - # git init
+       - # git remote add {별명} https://github.com/happyappb2b.git(heroku git url)
+       - # git add . 
+         # git commit -m "first"
+         # git pull {별명} master
+         # git push {별명}
+           * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
+   
