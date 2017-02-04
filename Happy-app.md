@@ -7,26 +7,26 @@ https://www.c9.io 접속 후 가입
    - hosted workspace : public 선택
    - choose a template : Node.js 선택
    - directories & files 생성
-     client/
-     node_modules/
-     package.json
-     server.js
+     - client/
+     - node_modules/
+     - package.json
+     - server.js
 
 2) express ejs 설치
    - workspace bash express를 ejs형식으로 설치
      - $ express --ejs
-       -> add directories & files
-          app.js
-          public/
-          routes/
-          views/
+       - add directories & files
+         - app.js
+         - public/
+         - routes/
+         - views/
      - $ npm install
        -> package.json에 ejs를 등록하였으므로 새로이 패키지를 install
 
    - 기본 web 실행 
-     -> 왼쪽바에서 app.js 파일 오른쪽 클릭 후 메뉴에서 run 실행
-     -> 실행되는 bash에서 https://****.c9users.io 클릭하여 webpage open
-     -> Welcome to Express 나오면 성공
+     - 왼쪽바에서 app.js 파일 오른쪽 클릭 후 메뉴에서 run 실행
+     - 실행되는 bash에서 https://****.c9users.io 클릭하여 webpage open
+     - Welcome to Express 나오면 성공
 
 ## 2. heroku 설정
 
@@ -36,13 +36,13 @@ http://www.heroku.com 접속 후 가입
    - Heroku Dev Center -> Getting Started -> Node.js 선택
    - [Getting Started on Heroku with Node.js] 페이지에서 2번째 Setup 메뉴 선택
    - 해당 메뉴의 설명에 있는데로 로컬 PC에서 Heroku CLI 설치 및 명령어 실행 하기
-     heroku login : 가입한 정보 입력하면 logged in ~~ 나오고 끝
-     node -v, npm -v, git --version : 각각 실행. 
+     - heroku login : 가입한 정보 입력하면 logged in ~~ 나오고 끝
+     - node -v, npm -v, git --version : 각각 실행. 
        * git 명령어가 없다고 나오면 git.exe path를 windows 환경변수 PATH에 잡아줌
        * windows 환경변수 셋팅 후 리부팅 없이 적용하기 -> cmd창에서 # SET PATH=%PATH%{heroku cli 내에 git.exe 파일 path}
    - login 성공하면 4번째 Deploy the app 메뉴 선택
    - 해당 메뉴의 설명대로 하면 heroku app(하나의 cloud 공간) 을 생성
-     heroku create {app name} : heroku내에서 유일한 이름으로 만들어야 함
+     * heroku create {app name} : heroku내에서 유일한 이름으로 만들어야 함
    - app을 생성하면 상단의 메뉴에서 dashboard 클릭 -> personal app 목록에 app name 이 나왔으면 성공
 
 ## 3. Cloud9과 Heroku 연결하기 
@@ -55,8 +55,8 @@ http://www.heroku.com 접속 후 가입
        - # git init
        - # git remote add {별명} https://git.heroku.com/happyappb2b.git(heroku git url)
        - # git add . 
-         # git commit -m "first"
-         # git push {별명} master  
+       - # git commit -m "first"
+       - # git push {별명} master  
 
 2) github git과 heroku 연결하기
    - cloud9에서 github으로 소스 push-> github에 소스 저장 -> heroku에서 github소스를 deploy
@@ -70,8 +70,8 @@ http://www.heroku.com 접속 후 가입
        - # git init
        - # git remote add {별명} https://github.com/happyappb2b.git(heroku git url)
        - # git add . 
-         # git commit -m "first"
-         # git pull {별명} master
-         # git push {별명}
+       - # git commit -m "first"
+       - # git pull {별명} master
+       - # git push {별명}
            * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
    
