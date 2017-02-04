@@ -20,6 +20,7 @@ https://www.c9.io 접속 후 가입
      - public/
      - routes/
      - views/
+   - app.js가 생겨서 server.js 삭제
    - $ npm install
      - package.json에 ejs를 등록하였으므로 새로이 패키지를 install
 
