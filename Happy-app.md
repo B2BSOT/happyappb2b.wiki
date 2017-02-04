@@ -14,13 +14,13 @@ https://www.c9.io 접속 후 가입
 
 2) express ejs 설치
    - workspace bash express를 ejs형식으로 설치
-     $ express --ejs
+     - $ express --ejs
        -> add directories & files
           app.js
           public/
           routes/
           views/
-     $ npm install
+     - $ npm install
        -> package.json에 ejs를 등록하였으므로 새로이 패키지를 install
 
    - 기본 web 실행 
