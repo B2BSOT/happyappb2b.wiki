@@ -76,3 +76,6 @@ http://www.heroku.com 접속 후 가입
        - # git push {별명}
            * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
    
+### 4. Semantic ui 셋팅
+1) 
+
