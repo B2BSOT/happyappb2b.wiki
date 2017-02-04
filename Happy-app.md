@@ -4,29 +4,29 @@
 https://www.c9.io 접속 후 가입
 
 1) create a new workspace 
-   - hosted workspace : public 선택
-   - choose a template : Node.js 선택
-   - directories & files 생성
-     - client/
-     - node_modules/
-     - package.json
-     - server.js
+   (1) hosted workspace : public 선택
+   (2) choose a template : Node.js 선택
+   (3) directories & files 생성
+       - client/
+       - node_modules/
+       - package.json
+       - server.js
 
 2) express ejs 설치
-   - workspace bash express를 ejs형식으로 설치
-     - $ express --ejs
-       - add directories & files
-         - app.js
-         - public/
-         - routes/
-         - views/
-     - $ npm install
-       -> package.json에 ejs를 등록하였으므로 새로이 패키지를 install
+   (1) workspace bash express를 ejs형식으로 설치
+   (2) $ express --ejs
+   (3) directories & files 추가 생성
+       - app.js
+       - public/
+       - routes/
+       - views/
+   (4) $ npm install
+       - package.json에 ejs를 등록하였으므로 새로이 패키지를 install
 
-   - 기본 web 실행 
-     - 왼쪽바에서 app.js 파일 오른쪽 클릭 후 메뉴에서 run 실행
-     - 실행되는 bash에서 https://****.c9users.io 클릭하여 webpage open
-     - Welcome to Express 나오면 성공
+   (5) 웹페이지 실행 
+       - 왼쪽바에서 app.js 파일 오른쪽 클릭 후 메뉴에서 run 실행
+       - 실행되는 bash에서 https://****.c9users.io 클릭하여 webpage open
+       - Welcome to Express 나오면 성공
 
 ## 2. heroku 설정
 
