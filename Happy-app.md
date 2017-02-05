@@ -78,7 +78,7 @@ http://www.heroku.com 접속 후 가입
        - # git push {별명}
            * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
    
-### 4. Semantic ui 셋팅
+## 4. Semantic ui 셋팅
 1) cloude9 workspace에서 semantic-ui 설치
    - # npm install semantic-ui --save
      * 설치 시 설정선택이 나오는데 모두 yes로 하면 됨
