@@ -87,15 +87,15 @@ http://www.heroku.com 접속 후 가입
      - /semantic
 
 2) semantic ui의 기본 component 사용
-   - semantic ui는 자체 deploy시 Gulp를 이용하지만 Gulp를 사용하지않고 설치시 만들어진 component들을 파일 복사
-   * (1) node_module/semantic-ui/dist 디렉토리 복사
-   * (2) /semantic 하위에 위 디렉토리(dist) 붙여넣기
-       * /semantic/dist -> Gulp로 deploy시 semantic ui 소스가 생성하는 디렉토리 
-   3. express 에서 /semantic 경로 설정
+   - semantic ui는 deploy도구로 Gulp를 이용하지만 Gulp를 사용하지 않기 때문에 설치 시 만들어진 component들을 파일 복사
+   (1) 만들어진 파일 복사하기 
+       - /node_module/semantic-ui/dist 디렉토리 복사
+       - /semantic 하위에 위 디렉토리(dist) 붙여넣기
+   (2) express 에서 /semantic 경로 설정
        - app.js 내 아래 소스 입력
        - app.use(express.static(path.join(__dirname, 'semantic')));
          * 기존의 app.use(express.static(path.join(__dirname, 'public'))); 소스를 수정하면 됨
-   4. 실제 파일에 semantic-ui 경로 설정
+   (3) 실제 파일에 semantic-ui 경로 설정
        - index.ejs 파일에 아래 소스 입력
          <link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">
          <script src="/dist/semantic.min.js"></script>
