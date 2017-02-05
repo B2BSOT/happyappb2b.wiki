@@ -37,6 +37,7 @@ http://www.heroku.com 접속 후 가입
    - Heroku Dev Center -> Getting Started -> Node.js 선택
    - [Getting Started on Heroku with Node.js] 페이지에서 2번째 Setup 메뉴 선택
    - 해당 메뉴의 설명에 있는데로 로컬 PC에서 Heroku CLI 설치 및 명령어 실행 하기
+     - windows의 cmd창에서 실행
      - heroku login : 가입한 정보 입력하면 logged in ~~ 나오고 끝
      - node -v, npm -v, git --version : 각각 실행. 
        * git 명령어가 없다고 나오면 git.exe path를 windows 환경변수 PATH에 잡아줌
@@ -48,6 +49,7 @@ http://www.heroku.com 접속 후 가입
 
 ## 3. Cloud9과 Heroku 연결하기 
 1) heroku git과 직접 연결
+   - heroku에서 app을 만들면 생성되는 git으로 push -> heroku에서 자동 deploy
    (1) heroku app에서 git 이름 확인
        - heroku의 dashboard 에서 app을 클릭하여 상세 화면으로 감
        - 상단 Setting 클릭
@@ -77,5 +79,23 @@ http://www.heroku.com 접속 후 가입
            * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
    
 ### 4. Semantic ui 셋팅
-1) 
+1) cloude9 workspace에서 semantic-ui 설치
+   - # npm install semantic-ui --save
+     * 설치 시 설정선택이 나오는데 모두 yes로 하면 됨
+   - 새로운 directory & file 생성
+     - node_module/semantic-ui
+     - /semantic
 
+2) semantic ui의 기본 component 사용
+   - semantic ui는 자체 deploy시 Gulp를 이용하지만 Gulp를 사용하지않고 설치시 만들어진 component들을 파일 복사
+   (1) node_module/semantic-ui/dist 디렉토리 복사
+   (2) /semantic 하위에 위 디렉토리(dist) 붙여넣기
+       * /semantic/dist -> Gulp로 deploy시 semantic ui 소스가 생성하는 디렉토리 
+   (3) express 에서 /semantic 경로 설정
+       - app.js 내 아래 소스 입력
+       - app.use(express.static(path.join(__dirname, 'semantic')));
+         * 기존의 app.use(express.static(path.join(__dirname, 'public'))); 소스를 수정하면 됨
+   (4) 실제 파일에 semantic-ui 경로 설정
+       - index.ejs 파일에 아래 소스 입력
+         <link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">
+         <script src="/dist/semantic.min.js"></script>
