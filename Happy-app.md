@@ -97,8 +97,11 @@ http://www.heroku.com 접속 후 가입
          * 기존의 app.use(express.static(path.join(__dirname, 'public'))); 소스를 수정하면 됨
    (3) 실제 파일에 semantic-ui 경로 설정
        - index.ejs 파일에 아래 소스 입력
-         `<link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">`
-         `<script src="/dist/semantic.min.js"></script>`
+         * `<link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">`
+         * `<script src="/dist/semantic.min.js"></script>`
    (4) semantic-ui를 써서 실행해보기
-
+       - `<div class="ui big green labeled icon button">
+          <i class="signup icon"></i>
+            Sign Up
+          </div>`
 
