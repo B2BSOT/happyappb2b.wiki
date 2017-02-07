@@ -84,7 +84,7 @@ http://www.heroku.com 접속 후 가입
    - 새로운 directory & file 생성
      - node_module/semantic-ui
      - /semantic
-   - npm install -g gulp
+   - # npm install -g gulp
      * 반드시 global에 gulp 설치
 
 2) semantic ui의 기본 component 사용
