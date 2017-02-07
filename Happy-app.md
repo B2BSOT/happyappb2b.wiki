@@ -74,10 +74,9 @@ http://www.heroku.com 접속 후 가입
        - # git remote add {별명} https://github.com/happyappb2b.git(heroku git url)
        - # git add . 
        - # git commit -m "first"
-       - # git pull {별명} master
-       - # git push {별명}
+       - # git push {별명} master
            * git push할 때 error로 fast-fowards.. 나오면 강제 push -> git push {별명} --force
-   
+           * git pull {별명} master -> push 안될때
 ## 4. Semantic ui 셋팅
 1) cloude9 workspace에서 semantic-ui 설치
    - # npm install semantic-ui --save
@@ -85,6 +84,8 @@ http://www.heroku.com 접속 후 가입
    - 새로운 directory & file 생성
      - node_module/semantic-ui
      - /semantic
+   - npm install -g gulp
+     * 반드시 global에 gulp 설치
 
 2) semantic ui의 기본 component 사용
    - semantic ui는 deploy도구로 Gulp를 이용하지만 Gulp를 사용하지 않기 때문에 설치 시 만들어진 component들을 파일 복사
