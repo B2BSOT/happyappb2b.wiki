@@ -100,7 +100,11 @@ http://www.heroku.com 접속 후 가입
 
    (3) 실제 파일에 semantic-ui 경로 설정
        - index.ejs 파일에 아래 소스 입력
-         * `<link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">
+         * `<script
+  src="https://code.jquery.com/jquery-3.1.1.min.js"
+  integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="
+  crossorigin="anonymous"></script>
+            <link rel="stylesheet" type="text/css" href="/dist/semantic.min.css">
             <script src="/dist/semantic.min.js"></script>`
 
    (4) semantic-ui를 써서 실행해보기
