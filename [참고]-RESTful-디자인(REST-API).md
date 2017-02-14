@@ -5,5 +5,9 @@
 2. REST API 디자인 가이드
  - http://bcho.tistory.com/914
 
-3. Express에서 RESTful한 route (with mysql)
+3. Express route 기능 가이드
+ - http://expressjs.com/ko/guide/routing.html
+
+4. Express에서 RESTful한 route with Router모듈 (DB는 mysql)
  - http://blog.naver.com/lmjing/220807554795
+
