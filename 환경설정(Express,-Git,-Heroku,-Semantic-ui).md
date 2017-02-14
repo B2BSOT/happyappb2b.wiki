@@ -71,7 +71,7 @@ http://www.heroku.com 접속 후 가입
 
    (2) Cloud9에서 git 연결
        - # git init
-       - # git remote add {별명} https://github.com/happyappb2b.git(heroku git url)
+       - # git remote add {별명} https://github.com/B2BSOT/happyappb2b.git
        - # git add . 
        - # git commit -m "first"
        - # git push {별명} master
