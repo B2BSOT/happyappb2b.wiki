@@ -96,9 +96,9 @@ http://www.heroku.com 접속 후 가입
        - /semantic 하위에 위 디렉토리(dist) 붙여넣기
 
    (2) express 에서 /semantic 경로 설정
-       - app.js 내 아래 소스 입력
-       - app.use(express.static(path.join(__dirname, 'semantic')));
-         * 기존의 app.use(express.static(path.join(__dirname, 'public'))); 소스를 수정하면 됨
+       - app.js 파일로 들어감
+       - app.use(serveStatic(__dirname + '/public')); 를 복사하여 /semantic으로 수정 하여 아래에 추가
+         * 추가되는 소스 -> app.use(serveStatic(__dirname + '/semantic'));
 
    (3) 실제 파일에 semantic-ui 경로 설정
        - index.ejs 파일에 아래 소스 입력
