@@ -36,5 +36,3 @@
 1) bash창에서 mysql module을 설치
 - $ npm install mysql --save
 
-2) index.js에서 mysql connection 생성
-- `todo : `   
