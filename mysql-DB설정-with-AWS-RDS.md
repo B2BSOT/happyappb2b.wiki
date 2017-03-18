@@ -27,9 +27,9 @@
      * Username - RDS의 user name
      * password - RDS의 user pw
      * [happyday 프로젝트의 RDS정보]
-       - hostname : b2bdb.ciae2wm5rkuu.us-west-2.rds.amazonaws.com
+       - hostname : beehappydb.ciae2wm5rkuu.us-west-2.rds.amazonaws.com
        - username : admin
-       - password : happyappdb
+       - password : tobehappy
 
 ## 3. Cloud9에서 mysql 연결
 
