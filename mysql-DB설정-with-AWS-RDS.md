@@ -27,7 +27,8 @@
      * Username - RDS의 user name
      * password - RDS의 user pw
      * [happyday 프로젝트의 RDS정보]
-       - hostname : beehappydb.ciae2wm5rkuu.us-west-2.rds.amazonaws.com
+       - hostname : b2bdb.ciae2wm5rkuu.us-west-2.rds.amazonaws.com
+       - dbname   : mysqldb
        - username : admin
        - password : tobehappy
 
