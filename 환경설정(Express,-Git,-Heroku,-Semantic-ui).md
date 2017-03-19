@@ -38,7 +38,7 @@ http://www.heroku.com 접속 후 가입
    - [Getting Started on Heroku with Node.js] 페이지에서 2번째 Setup 메뉴 선택
    - 해당 메뉴의 설명에 있는데로 로컬 PC에서 Heroku CLI 설치 및 명령어 실행 하기
      - windows의 cmd창에서 실행
-     - heroku login : 가입한 정보 입력하면 logged in ~~ 나오고 끝
+     - heroku login : 가입한 정보 입력하면 logged in ~~ 나오고 끝 (dadembii@gmail.com / happyb2b!)
      - node -v, npm -v, git --version : 각각 실행. 
        * git 명령어가 없다고 나오면 git.exe path를 windows 환경변수 PATH에 잡아줌
        * windows 환경변수 셋팅 후 리부팅 없이 적용하기 -> cmd창에서 # SET PATH=%PATH%{heroku cli 내에 git.exe 파일 path}
