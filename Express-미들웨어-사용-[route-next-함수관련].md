@@ -56,6 +56,7 @@ app.get('/user/:id', function (req, res, next) {
 
 
 ============================================================================================================
+
 출처 : http://stackoverflow.com/questions/10695629/what-is-the-parameter-next-used-for-in-express
 
 function loadUser(req, res, next) {
