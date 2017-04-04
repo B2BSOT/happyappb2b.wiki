@@ -53,3 +53,56 @@ app.get('/user/:id', function (req, res, next) {
 app.get('/user/:id', function (req, res, next) {
   res.render('special');
 });
+
+
+============================================================================================================
+출처 : http://stackoverflow.com/questions/10695629/what-is-the-parameter-next-used-for-in-express
+
+function loadUser(req, res, next) {
+  if (req.params.userId) {
+    Users.findOne({ id: req.params.userId }, function(err, user) {
+      if (err) {
+        next(new Error("Couldn't find user: " + err));
+        return;
+      }
+
+      req.user = user;
+      next();
+    });
+  } else {
+    next();
+  }
+}
+
+// ...
+
+app.get('/user/:userId', loadUser, function(req, res) {
+  // do something with req.user
+});
+
+app.get('/users/:userId?', loadUser, function(req, res) {
+  // if req.user was set, it's because userId was specified (and we found the user).
+});
+
+// Pretend there's a "loadItem()" which operates similarly, but with itemId.
+app.get('/item/:itemId/addTo/:userId', loadItem, loadUser, function(req, res) {
+  req.user.items.append(req.item.name);
+});
+Being able to control flow like this is pretty handy. You might want to have certain pages only be available to users with an admin flag:
+
+/**
+ * Only allows the page to be accessed if the user is an admin.
+ * Requires use of `loadUser` middleware.
+ */
+function requireAdmin(req, res, next) {
+  if (!req.user || !req.user.admin) {
+    next(new Error("Permission denied."));
+    return;
+  }
+
+  next();
+}
+
+app.get('/top/secret', loadUser, requireAdmin, function(req, res) {
+  res.send('blahblahblah');
+});
