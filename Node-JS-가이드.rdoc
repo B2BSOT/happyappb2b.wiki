@@ -15,3 +15,12 @@
 
 - NodeJS에서 url 모듈 사용
  const url = require('url');
+
+
+== 2.DNS
+- iana.org를 look up한다
+ const dns = require('dns');
+ dns.lookup('iana.org', (err, address, family) => {
+   console.log('address: %j family: IPv%s', address, family);
+ });
+ // address: "192.0.43.8" family: IPv4
