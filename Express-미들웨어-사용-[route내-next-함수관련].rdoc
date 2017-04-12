@@ -55,7 +55,7 @@ ex) app.get(res, req, a(){}, b(){}, ..)
        next();
      }
    }else {
-     ((*next('route');*))
+     next('route');
    }
  }
  
