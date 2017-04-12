@@ -4,6 +4,34 @@ ex) app.get(res, req, a(){}, b(){}, ..)
 
 위의 함수들을 정의했을 경우 a,b,.. 등이 스택에 쌓이고 next는 다음 스택의 함수를 호출한다.
 
+미들웨어에서 실행하여 얻은 정보는 req에 다시 넣어 다음 미들웨어 함수로 보낼 수 있다
+
+ 1. 아주 간단한 예제
+ app.get('/order', findGood, findBuyer, (req, res, next) -> {
+   if(req.buyer != null) {
+     res.render('/ordercomp', {data : req.order, buyer : req.buyer});
+   }else{
+     res.redirect('/');
+   }
+ });
+ function findGood(req, res, next) {
+   connection.query('~~~~',(error, goods) {
+     req.order = goods;
+     next();
+   }
+ }
+ function findBuyer(req, res, next) {
+   if(req.order > 0) {
+     connection.query('~~~~',(error, buyer) {
+       req.buyer = buyer;
+       next();
+     }
+   }else {
+     req.buyer = null;
+     next();
+   }
+ }
+ 
 ----------------------------------------------------------------------------------------
 
 - 출처 http://expressjs.com/ko/guide/using-middleware.html
@@ -106,4 +134,3 @@ Being able to control flow like this is pretty handy. You might want to have cer
  app.get('/top/secret', loadUser, requireAdmin, function(req, res) {
    res.send('blahblahblah');
  });
-
