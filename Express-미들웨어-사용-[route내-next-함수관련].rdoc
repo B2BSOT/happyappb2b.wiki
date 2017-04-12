@@ -6,7 +6,7 @@ ex) app.get(res, req, a(){}, b(){}, ..)
 
 미들웨어에서 실행하여 얻은 정보는 req에 다시 넣어 다음 미들웨어 함수로 보낼 수 있다
 
-1. 아주 간단한 예제
+1)아주 간단한 예제
 - findGood -> findBuyer -> 마지막 함수를 차례대로 실행
  app.get('/order', findGood, findBuyer, (req, res, next) -> {
    if(req.buyer != null) {
@@ -33,12 +33,14 @@ ex) app.get(res, req, a(){}, b(){}, ..)
    }
  }
 
-2. next('route')를 사용한 예제
+2)next('route')를 사용한 예제
 - 같은 route 정의 시 아래 route는 실행되지 않지만 next('route')를 사용하면 그 다음 route로 이동한다
 - 1st /order의 findGood -> findBuyer에서 order가 없을경우 -> 2nd /order의 함수 실행 
+ //1st order route
  app.get('/order', findGood, findBuyer, (req, res, next) -> {
      res.render('/ordercomp', {data : req.order, buyer : req.buyer});
  });
+ //2nd order route
  app.get('/order', (req, res, next) -> {
      res.render('/goodlist');
  });
