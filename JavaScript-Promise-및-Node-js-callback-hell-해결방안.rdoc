@@ -6,7 +6,7 @@ javascript는 본래 모든 함수의 실행이 비순차적(async)인데 순차
 = Nodejs callback hell 해결
 Nodejs는 순차적인 실행을 위해서 지원하는 함수를 callback패턴(Error-First Callback 형태)로 만들었다. 
 그러나 이런 callback 함수를 계속해서 호출함으로써 로직을 판단하기가 대단히 어려워지게 되는데 이를 callback hell 이라 한다.
-이를 해결하기 위한 방법으로는 위에 소개된 Promise 기능을 적극적으로 활용하거나 이를 해결하는 모듈을 사용하여 해결한다.
+이를 해결하기 위한 방법으로는 위에 소개된 Promise 지원 모듈을 적극 활용하여 로직을 만들어야 한다.
 
 = 참고 사이트 
 1) 우리의 친구 조대협 블로그의 promise 설명 및 callback hell 해결
