@@ -11,7 +11,7 @@
  new Promise( /* executor */ function(resolve, reject) { ... } );
 
 Promise생성자는 함수를 인자로 갖으며 Promise객체의 생성과 동시에 생성자에 지정된 함수가 실행된다.
-생성자에 지정된 함수는 파라미터로 resolve, reject을 갖는다
+생성자에 지정된 함수는 파라미터로 resolve, reject을 갖으며, 
 resolve, reject 함수가 호출되면 Promise는 resolve 혹은 reject상태로 변경됨
 
 == Promise states 
