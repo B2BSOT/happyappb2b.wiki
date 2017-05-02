@@ -1,8 +1,8 @@
-=== === 1. Javascript First class object
+= 1. Javascript First class object
 - 1급 시민(first class citizen)의 정의
- # 변수(variable)에 담을 수 있다.
- # 인자(parameter)로 전달할 수 있다.
- # 반환값(return value)으로 전달할 수 있다.
+ 1. 변수(variable)에 담을 수 있다.
+ 2. 인자(parameter)로 전달할 수 있다.
+ 3. 반환값(return value)으로 전달할 수 있다.
 - 1급 객체(first class object)는 특정 언어에서 객체(object)를 1급 시민으로써 취급하며, 위 조건을 모두 충족한다.
 - 1급 함수(first class function)은 함수를 1급 시민으로 취급한다.
 - Javascript에서 함수(function) 1급 함수임과 동시에 1급 객체이며, 함수가 객체로 선언되므로 1급 객체로 주로 기술한다.
