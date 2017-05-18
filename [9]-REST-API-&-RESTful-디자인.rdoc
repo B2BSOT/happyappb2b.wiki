@@ -1,7 +1,6 @@
-= 1. REST API 참고 블로그
-1. REST 정의
- - http://meetup.toast.com/posts/92
-
-2. REST API 디자인 가이드
- - http://bcho.tistory.com/914
+== REST API 참고 블로그
+1) REST 정의
+* http://meetup.toast.com/posts/92
+2) REST API 디자인 가이드
+* http://bcho.tistory.com/914
 
