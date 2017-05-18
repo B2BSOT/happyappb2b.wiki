@@ -24,3 +24,14 @@
    console.log('address: %j family: IPv%s', address, family);
  });
  // address: "192.0.43.8" family: IPv4
+
+== 3. Nodejs callback hell 해결
+Nodejs는 순차적인 실행을 위해서 지원하는 함수를 callback패턴(Error-First Callback 형태)로 만들었다. 
+그러나 이런 callback 함수를 계속해서 호출함으로써 로직을 판단하기가 대단히 어려워지게 되는데 이를 callback hell 이라 한다.
+이를 해결하기 위한 방법으로는 Promise 지원 모듈을 적극 활용하여 로직을 만들어야 한다.
+
+= 참고 사이트 
+1) 조대협 블로그의 promise 설명 및 callback hell 해결
+* http://bcho.tistory.com/1086
+2) callback hell해결을 위한 Q모듈 사용
+* https://medium.com/@jungseobshin/node-js-callback-hell-%ED%83%88%EC%B6%9C%ED%95%98%EA%B8%B0-%EB%B6%80%EC%9E%AC-q%EB%AA%A8%EB%93%88%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-promise-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0-9c13e0081ba5
