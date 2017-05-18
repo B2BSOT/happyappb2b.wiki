@@ -13,12 +13,35 @@
 
 == javascript 함수와 익명함수
 * 기본적인 방식의 함수 선언식은 아래와 같다.
-  // 함수선언식(function declaration)
+    // 함수선언식(function declaration)
     function company() {  
-      /* 실행코드 */
+       /* 실행코드 */
     }
 
-=== 참고사이트
+* 함수 정의할 때 "함수는 first-class object이므로 변수에 할당될 수 있다." 라는 전제 하에 아래와 같이 작성할 수 있습니다.
+    // 기명 함수표현식(named function expression) 
+    var company = function company() {  
+      /* 실행코드 */
+    }; 
+    // 익명 함수표현식(anonymous function expression)
+    var company = function() {  
+      /* 실행코드 */
+    };
+    // 기명 즉시실행함수(named immediately-invoked function expression)
+    (function company() {
+      /* 실행코드 */
+    }());
+    // 익명 즉시실행함수(immediately-invoked function expression)
+    // Javascript 대가이신 더글라스 클락포트의 권장 표기법
+    (function() {
+      /* 실행코드 */
+    }());
+    // 익명 즉시실행함수(immediately-invoked function expression)
+    (function() {
+      /* 실행코드 */
+    })();
+
+== 참고사이트
 1) http://www.nextree.co.kr/p4150/
 
 
