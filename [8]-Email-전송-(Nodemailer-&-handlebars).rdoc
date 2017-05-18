@@ -1,0 +1,29 @@
+= 1. SMTP로 이메일 전송
+웹서비스에서 SMTP로 이메일을 전송하기 위해서는 다음과 같은 인프라 및 모듈이 필요하다(모듈을 안쓴다면 직접 개발)
+
+1) SMTP 서버
+- 이메일을 SMTP로 발송해주는 서버이며, Google SMTP, AWS SES, Sendgrid SMTP등이 있다.
+
+2) Transport
+- 웹서비스에서 SMTP서버로 email의 정보를 보내는 모듈. email의 구성 내용(From, To, contents..)을 작성하고 해당 내용을 서버로 보낸다. nodemailer, sendgrid 등이 있다.
+
+3) Email Template
+- email의 구성 내용 중 실제 contents를 html/css 등으로 꾸며줄 수 있도록 지원하는 모듈이다. handlebars 등이 있다.
+
+= 2. 모듈 구성
+1) 2BHAPPY의 사용 모듈
+* SMTP서버 : Google SMTP
+* Transport : nodemailer
+* Email Template : handlebars
+
+2) 환경 설정 및 모듈 설치 
+
+(1) Google SMTP 사용
+- Google SMTP는 Gmail에 가입한 후 해당 계정으로 SMTP를 이용할 수 있도록 보안 설정을 한다.
+  설정 방법 가이드
+
+* 간혹 웹서버에서 인증할 경우 서버 주소를 차단하고 메일을 보내는데, 계정 본인의 Action임을 인증하면 차단이 해제된다.
+
+(2) nodemailer 모듈 설치
+
+(3) handlebars 모듈 설치
