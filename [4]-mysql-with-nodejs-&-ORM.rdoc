@@ -18,10 +18,13 @@ ORM(Object Relational Mapping)은 application과 Database사이를 맵핑시켜�
 ORM의 종류는 여러가지가 있지만 Nodejs에서 가장 많이 사용되고 있는 ORM은 Sequelize다. Sequelize는 Promise를 기본으로 동작하며, Promise library 중 bluebird를 살짝 수정한 버전을 사용하고 있다.
 
 1) 설치 및 DB연결
+
 Sequelize.js는 npm으로 다음과 같이 쉽게 설치할 수 있다.
   # npm install sequelize
+
 Sequelize는 node 패키지로 node-mysql을 포함하고 있지 않으므로 node-mysql도 수동으로 설치해주어야 한다.
   # npm install mysql
+
 설치한 다음에는 다음과 같이 DB에 연결한다
   const Sequelize = require('sequelize');
   const sequelize = new Sequelize(
