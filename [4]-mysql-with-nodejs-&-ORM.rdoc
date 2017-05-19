@@ -43,5 +43,8 @@ Sequelize는 node 패키지로 node-mysql을 포함하고 있지 않으므로 no
 1) ORM설명 및 Sequelize 간단 소개
 * http://webframeworks.kr/tutorials/expressjs/expressjs_orm_one/
 
-2) Sequelize 사용
+2) Sequelize 사용 블로그
 * https://hyunseob.github.io/2016/03/27/usage-of-sequelize-js/
+
+3) Sequelize 사이트
+* http://docs.sequelizejs.com/
