@@ -44,6 +44,7 @@
 == 참고사이트
 1) http://www.nextree.co.kr/p4150/
 
+--------------------------------------------------------------------------
 
 = 2. Promise 소개
 비동기(Async) 프로그래밍 방식에서 기존의 callback 패턴의 단점을 보완하기 위해 Promise가 등장 
@@ -88,7 +89,22 @@ promise는 값으로 이행(fulfilled)되거나 이유(reason 또는 오류)와 
 * http://han41858.tistory.com/11
 
 --------------------------------------------------------------------------
+
 = 3. Strict Mode
 Strict Mode는 ECMAScript 5에 추가된 모드로 ECMAScript 3와 호환성 때문에 존재하지만 ECMAScript 5에서는 폐기된 기능들은 사용하지 못하도록 하는 모드입니다. 그래서 Strict Mode를 사용하면 안전하지 않은 동작을 수행했을 때 차단되거나 예외가 발생해서 더 안전한 스크립트를 작성할 수 있도록 도와줍니다.
+
+== 명령어 사용
+use strict는 Strict Mode를 사용하는 명령어입니다. 프로그램전체에서 사용하려면 스크립트 최상단에 다음과 같이 추가합니다.
+ "use strict";
+
+use strict는 스크립트 전체가 아닌 함수나 특정 컨텍스트내에서만 사용할 수도 있습니다.
+ function imStrict(){
+   "use strict";
+   // ... your code ...
+ }
+
+"use strict";로 strict모드를 시작하지만 새로운 문법이 아닌 단순한 문자열이기 때문에 호환성 걱정없이 Strict Mode를 사용할 수 있으며, 구형브라우저에서는 단순 문자열로 인식하여 무시할 것입니다.
+
 == 참고사이트
 1) https://blog.outsider.ne.kr/823
+2) https://johnresig.com/blog/ecmascript-5-strict-mode-json-and-more/
