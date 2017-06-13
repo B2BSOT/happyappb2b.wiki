@@ -86,3 +86,9 @@ promise는 값으로 이행(fulfilled)되거나 이유(reason 또는 오류)와 
 3) promise 패턴 
 * http://m.blog.naver.com/horajjan/220922964473
 * http://han41858.tistory.com/11
+
+--------------------------------------------------------------------------
+= 3. Strict Mode
+Strict Mode는 ECMAScript 5에 추가된 모드로 ECMAScript 3와 호환성 때문에 존재하지만 ECMAScript 5에서는 폐기된 기능들은 사용하지 못하도록 하는 모드입니다. 그래서 Strict Mode를 사용하면 안전하지 않은 동작을 수행했을 때 차단되거나 예외가 발생해서 더 안전한 스크립트를 작성할 수 있도록 도와줍니다.
+== 참고사이트
+1) https://blog.outsider.ne.kr/823
