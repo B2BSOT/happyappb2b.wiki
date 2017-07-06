@@ -12,18 +12,93 @@
 
 = 2. 모듈 구성
 === 1) 2BHAPPY의 사용 모듈
-* SMTP서버 : Google SMTP
+* SMTP서버 : Sendgrid SMTP
 * Transport : nodemailer
 * Email Template : handlebars
 
 === 2) 환경 설정 및 모듈 설치 
 
-(1) Google SMTP 사용
-- Google SMTP는 Gmail에 가입한 후 해당 계정으로 SMTP를 이용할 수 있도록 보안 설정을 한다.
-  설정 방법 가이드
+(1) Sendgrid 가입
+- sendgrid에 가입하고 API key 획득
+1) https://www.sendgrid.com/ 로 가서 가입
 
-* 간혹 웹서버에서 인증할 경우 서버 주소를 차단하고 메일을 보내는데, 계정 본인의 Action임을 인증하면 차단이 해제된다.
+2) https://app.sendgrid.com/settings/api_keys 가입 후 해당 메뉴로 가서 create apikey
+* 반드시 apikey 생성화면에서 복사(이 후 apikey값을 볼 수 있는 화면이 없음)
+
+3) api key 생성 후 왼쪽의 설정버튼->edit API key 에서 full access로 설정
+
 
 (2) nodemailer 모듈 설치
+- nodejs에서 만든 메일 transport 모듈인 nodemailer를 설치한다
+   # npm install nodemailer --save
 
-(3) handlebars 모듈 설치
+- nodemailer의 간단한 사용은 아래와 같다.
+   var nodemailer = require('nodemailer');
+   var mailer = nodemailer.createTransport( /* SMTP 설정 */ );
+   var mailOptions = {
+       to : a@gmail.com,
+       from : b@gmail.com,
+       subject : test,
+       context : hello
+   };
+   mailer.sendMail(mailOptions, function(err, res) {
+       if (err) { 
+          console.log(err) 
+       }else{
+          console.log('Message sent');
+       }
+    });
+
+(3) nodemailer에 sendgrid SMTP 사용
+- nodemailer에서 Sendgrid SMTP를 사용하기 위해서 nodemailer-sendgrid-transport 패키지를 설치한다.
+    # npm install nodemailer-sendgrid-transport --save
+
+- (2)의 nodemailer 예시에서 sendgrid의 API key를 설정한 SMTP를 transport에 한다 다음과 같이 한다.
+    var nodemailer = ...
+    ...
+    var sgTransport = require('nodemailer-sendgrid-transport');
+    var smtp_options = {
+          auth: {
+              api_key: 'SG.Wv6pey...' // sendgrip API key 입력
+          }
+    }
+    var mailer = nodemailer.createTransport(sgTransport(smtp_options));
+    ...
+    mailer.sendMail(...);
+
+(4) handlebars 모듈 설치
+- nodejs에서 만든 mail template인 handlebars를 설치한다
+   # npm install nodemailer-express-handlebars --save
+
+- handlebar의 template로 사용하는 파일 및 디렉토리를 만든다. 파일 및 디렉토리는 handlebars의 가이드에 맞게 설정한다.
+   * 2bhappy는 아래와 같은 디렉토리로 구성
+   - \
+     - views
+       - maillayouts [ template.hbs, reghappyday.hbs, delhappyday.hbs 등등]
+         - partials [ header.hbs, footer.hbs ]
+   * 기본 레이아웃을 구성
+     template.hbs 이 디폴트 레이아웃 파일이며, 나머지는 본문을 구성하는 레이아웃 파일이 된다.
+        |header.hbs|
+        |----------|
+        |~.hbs     |
+        |----------|
+        |footer.hbs| 
+         
+- handlebar의 옵션을 한다
+   var hbs = require('nodemailer-express-handlebars');
+   // set handlebars
+   var hbs_options = {
+        viewEngine: {
+            extname: '.hbs', // hbs파일로 한다(이 설정으로 다른 설저에는 .hbs는 뺀 파일이름만 쓴다)
+            layoutsDir: 'views/maillayouts/',  // 메인 디렉토리 설정
+            defaultLayout : 'template', // 디폴트 레이아웃 파일
+            partialsDir : 'views/maillayouts/partials' // partials 디렉토리 설정
+        },
+        viewPath: 'views/maillayouts/',
+        extName: '.hbs'
+   };
+   ...
+   var mailer = nodemailer.createTransport(sgTransport(smtp_options));
+   // 위 옵션 셋팅
+   mailer.use('compile', hbs(hbs_options));
+   mailer.sendMail(...)
