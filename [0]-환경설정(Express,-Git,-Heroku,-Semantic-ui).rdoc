@@ -60,6 +60,8 @@ http://www.heroku.com 접속 후 가입
        - # git add . 
        - # git commit -m "first"
        - # git push {별명} master  
+        * fatal:refusing to merge unrelated histories 에러 발생 시,
+         # git pull {별명} master --allow-unrelated-histories
 
 2) github git과 heroku 연결하기
    - cloud9에서 github으로 소스 push-> github에 소스 저장 -> heroku에서 github소스를 deploy
