@@ -81,6 +81,12 @@ http://www.heroku.com 접속 후 가입
                 -> git push {별명} master --force
           * git pull {별명} master -> push 안될때
 
+   (3) git 일반 명령어
+       - // 원격 저장소와 로컬 저장소에 있는 파일을 삭제한다.
+         $ git rm [File Name]
+         // 원격 저장소에 있는 파일을 삭제한다. 로컬 저장소에 있는 파일은 삭제하지 않는다.
+         $ git rm --cached [File Name]
+
 == 4. Semantic ui 셋팅
 1) cloude9 workspace에서 semantic-ui 설치
    - # npm install semantic-ui --save
