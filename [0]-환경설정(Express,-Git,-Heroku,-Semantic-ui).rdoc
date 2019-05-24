@@ -78,7 +78,7 @@ http://www.heroku.com 접속 후 가입
        - git commit -m "first"
        - git push {별명} master
           * git push할 때 error로 fast-fowards.. 나오면 강제 push 
-                -> git push {별명} master ((*--force*))
+                -> git push {별명} master --force
           * git pull {별명} master -> push 안될때
 
 == 4. Semantic ui 셋팅
