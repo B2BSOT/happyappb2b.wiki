@@ -60,8 +60,6 @@ http://www.heroku.com 접속 후 가입
        - # git add . 
        - # git commit -m "first"
        - # git push {별명} master  
-        * fatal:refusing to merge unrelated histories 에러 발생 시,
-         # git pull {별명} master --allow-unrelated-histories
 
 2) github git과 heroku 연결하기
    - cloud9에서 github으로 소스 push-> github에 소스 저장 -> heroku에서 github소스를 deploy
@@ -80,17 +78,31 @@ http://www.heroku.com 접속 후 가입
           
 3) git 일반 명령어
    (1) git 삭제 
-       - // 원격 저장소와 로컬 저장소에 있는 파일을 삭제한다.
-         $ git rm [File Name]
-         // 원격 저장소에 있는 파일을 삭제한다. 로컬 저장소에 있는 파일은 삭제하지 않는다.
-         $ git rm --cached [File Name]
+       * 원격 저장소와 로컬 저장소에 있는 파일을 삭제한다.
+         - # git rm [File Name]
+       * 원격 저장소에 있는 파일을 삭제한다. 로컬 저장소에 있는 파일은 삭제하지 않는다.
+         - # git rm --cached [File Name]
    (2) 강제 push
        * git push할 때 error로 fast-fowards.. 나오면 강제 push 
-         - git push {별명} master --force
+         - # git push {별명} master --force
    (3) git log
        * git log 그래프로 확인
-         - git log --oneline --decorate --graph --all
-
+         - # git log --oneline --decorate --graph --all
+   (4) merge error 
+       * fatal:refusing to merge unrelated histories 에러 발생 시,
+         - # git pull {별명} master --allow-unrelated-histories
+   (5) git branch 
+       * new & checkout
+         - # git checkout -b {new branch}
+       * delete
+         - git branch -d {branch name}
+   (6) git merge
+       * merge 명령 (branch - a)
+         - # git checkout master (a->master로 브랜치 이동)
+         - # git merge a
+       * 상태 확인
+         - # git status
+       
 
 == 4. Semantic ui 셋팅
 1) cloude9 workspace에서 semantic-ui 설치
