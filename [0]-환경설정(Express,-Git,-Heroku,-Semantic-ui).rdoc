@@ -77,15 +77,20 @@ http://www.heroku.com 접속 후 가입
        - git add . 
        - git commit -m "first"
        - git push {별명} master
-          * git push할 때 error로 fast-fowards.. 나오면 강제 push 
-                -> git push {별명} master --force
-          * git pull {별명} master -> push 안될때
-
-   (3) git 일반 명령어
+          
+3) git 일반 명령어
+   (1) git 삭제 
        - // 원격 저장소와 로컬 저장소에 있는 파일을 삭제한다.
          $ git rm [File Name]
          // 원격 저장소에 있는 파일을 삭제한다. 로컬 저장소에 있는 파일은 삭제하지 않는다.
          $ git rm --cached [File Name]
+   (2) 강제 push
+       * git push할 때 error로 fast-fowards.. 나오면 강제 push 
+         - git push {별명} master --force
+   (3) git log
+       * git log 그래프로 확인
+         - git log --oneline --decorate --graph --all
+
 
 == 4. Semantic ui 셋팅
 1) cloude9 workspace에서 semantic-ui 설치
@@ -162,4 +167,3 @@ http://www.heroku.com 접속 후 가입
 
 (1) bash창에서 mysql module을 설치
 - $ npm install mysql --save
-
